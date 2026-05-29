@@ -1,0 +1,14 @@
+{
+  "name": "nexus-school-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix backend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run check && npm --prefix frontend run build",
+    "check:backend": "npm --prefix backend run check",
+    "start": "npm --prefix backend run start"
+  },
+  "dependencies": {}
+}

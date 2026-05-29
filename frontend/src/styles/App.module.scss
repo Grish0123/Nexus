@@ -1,0 +1,14 @@
+.appShell {
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: #071426;
+  font-size: 20px;
+  font-weight: 900;
+}
