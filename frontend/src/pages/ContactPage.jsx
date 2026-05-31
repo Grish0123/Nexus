@@ -1,7 +1,7 @@
 import { PageHero } from "../components/common/PageHero.jsx";
 import { pageHero } from "../utils/content";
 import { siteImages } from "../data/siteImages";
-import styles from "./Pages.module.scss";
+import styles from "./ContactPage.module.scss";
 
 export function ContactPage({ data }) {
   const config = data.config || {};

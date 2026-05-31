@@ -17,8 +17,8 @@
   background: linear-gradient(180deg, #0c2344, #071426);
 
   h1 {
-    font-family: "Roboto Condensed", "Roboto", sans-serif;
-    font-size: 38px;
+    font-family: var(--font-heading);
+    font-size: 34px;
   }
 
   button,

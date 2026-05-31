@@ -5,10 +5,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      "/api": "http://localhost:5173",
-      "/media": "http://localhost:5173",
-      "/site-images": "http://localhost:5173",
-      "/favicon_io": "http://localhost:5173"
+      "/api": "http://localhost:5176",
+      "/media": "http://localhost:5176"
     }
   }
 });

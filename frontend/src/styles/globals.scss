@@ -1,4 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Nunito:wght@400;500;600;700;800;900&display=swap");
+
+:root {
+  --font-heading: "DM Sans", "Segoe UI", Arial, sans-serif;
+  --font-body: "Nunito", "Segoe UI", Arial, sans-serif;
+}
 
 * {
   box-sizing: border-box;
@@ -12,8 +17,17 @@ body {
   margin: 0;
   color: #172033;
   background: #ffffff;
-  font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
 }
 
 a {

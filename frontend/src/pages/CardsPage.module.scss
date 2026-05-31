@@ -1,0 +1,655 @@
+@use "./Pages.module.scss";
+
+@keyframes careerHeroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes careerFaceIn {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes courseKidsIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.section {
+  padding: clamp(64px, 8vw, 96px) 0;
+}
+
+.inner {
+  width: min(1220px, calc(100% - clamp(24px, 5vw, 80px)));
+  margin: 0 auto;
+}
+
+.sectionHead {
+  max-width: 760px;
+  margin: 0 auto 28px;
+  text-align: center;
+
+  span {
+    color: #c99b3b;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 10px 0 0;
+    color: #0c2344;
+    font-family: var(--font-heading);
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  p {
+    margin: 12px 0 0;
+    color: #667085;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  justify-items: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  overflow: hidden;
+  border: 1px solid rgba(12, 35, 68, 0.1);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 18px 48px rgba(7, 20, 38, 0.07);
+
+  img {
+    width: 100%;
+    height: 210px;
+    display: block;
+    object-fit: cover;
+  }
+
+  div {
+    padding: 22px;
+    text-align: center;
+  }
+
+  span {
+    color: #c99b3b;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    margin: 10px 0;
+    color: #0c2344;
+    font-family: var(--font-heading);
+    font-size: clamp(21px, 1.8vw, 25px);
+    font-weight: 800;
+    line-height: 1.18;
+  }
+
+  p {
+    margin: 0;
+    color: #667085;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+.textButton {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 18px auto 0;
+  border-radius: 8px;
+  padding: 0 16px;
+  background: #0c2344;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 850;
+  text-decoration: none;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+
+  &:hover {
+    background: #143967;
+    transform: translateY(-2px);
+  }
+}
+
+.courseHero {
+  position: relative;
+  min-height: calc(100vh - 126px);
+  display: grid;
+  place-items: start center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(201, 155, 59, 0.12), transparent 28%),
+    radial-gradient(circle at 14% 48%, rgba(12, 35, 68, 0.05), transparent 22%),
+    #f8f8f7;
+}
+
+.courseHero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(12, 35, 68, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(12, 35, 68, 0.025) 1px, transparent 1px);
+  background-size: 16.66% 100%, 100% 120px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.62), transparent 76%);
+}
+
+.courseHero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  height: 22%;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(248, 248, 247, 0) 0%, rgba(248, 248, 247, 0.52) 78%, #f8f8f7 100%);
+}
+
+.courseHeroInner {
+  position: relative;
+  z-index: 4;
+  width: min(860px, calc(100% - clamp(24px, 5vw, 80px)));
+  margin: 0 auto;
+  padding-top: clamp(38px, 5.2vh, 58px);
+  text-align: center;
+}
+
+.courseBadge {
+  display: inline-flex;
+  align-items: center;
+  color: #c99b3b;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: careerHeroFadeUp 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.courseHeroInner h1 {
+  margin: clamp(16px, 2.4vh, 24px) auto 0;
+  color: #0c2344;
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 4.7vw, 58px);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.05;
+  animation: careerHeroFadeUp 720ms 90ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.courseHeroInner p {
+  max-width: 480px;
+  margin: clamp(14px, 2.2vh, 22px) auto 0;
+  color: #344054;
+  font-size: clamp(14px, 1vw, 16px);
+  font-weight: 650;
+  line-height: 1.45;
+  animation: careerHeroFadeUp 740ms 170ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.courseActions {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(18px, 3vh, 28px);
+  animation: careerHeroFadeUp 760ms 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.courseActions a {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0 22px;
+  background: #0c2344;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 18px 38px rgba(12, 35, 68, 0.2);
+  transition:
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.courseActions a::after {
+  content: "->";
+  margin-left: 8px;
+}
+
+.courseActions a:hover {
+  background: #143967;
+  box-shadow: 0 22px 44px rgba(12, 35, 68, 0.24);
+  transform: translateY(-2px);
+}
+
+.courseKids {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 2;
+  width: min(900px, 76vw);
+  height: min(80vh, 800px);
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 28px 38px rgba(12, 35, 68, 0.14));
+  transform: translateX(-50%);
+  animation: courseKidsIn 800ms 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.courseIcons {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: min(980px, calc(100% - clamp(32px, 8vw, 160px)));
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.courseIcons span {
+  position: absolute;
+  width: clamp(34px, 3.8vw, 52px);
+  height: clamp(34px, 3.8vw, 52px);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(12, 35, 68, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.76);
+  color: #0c2344;
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 900;
+  box-shadow: 0 16px 34px rgba(12, 35, 68, 0.1);
+  animation: careerFaceIn 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.courseIcon1 {
+  top: 42%;
+  left: 4%;
+  color: #c99b3b !important;
+}
+
+.courseIcon2 {
+  top: 48%;
+  right: 6%;
+}
+
+.courseIcon3 {
+  top: 68%;
+  left: 9%;
+  color: #188cba !important;
+  animation-delay: 120ms !important;
+}
+
+.courseIcon4 {
+  top: 66%;
+  right: 10%;
+  color: #22a853 !important;
+  animation-delay: 170ms !important;
+}
+
+.careerHero {
+  position: relative;
+  min-height: clamp(560px, 70vh, 720px);
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(12, 35, 68, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(12, 35, 68, 0.035) 1px, transparent 1px),
+    #ffffff;
+  background-size: 14.285% 100%, 100% 120px;
+}
+
+.careerHero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.45) 24%, rgba(255, 255, 255, 0.92) 72%, #ffffff 100%),
+    radial-gradient(circle at 50% 8%, rgba(201, 155, 59, 0.09), transparent 38%);
+}
+
+.careerPortraits {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: min(1220px, calc(100% - clamp(24px, 5vw, 80px)));
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.careerPortraits span {
+  position: absolute;
+  display: block;
+  width: clamp(72px, 7vw, 118px);
+  height: clamp(88px, 9vw, 144px);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #eef3f7;
+  box-shadow: 0 18px 42px rgba(12, 35, 68, 0.14);
+  animation: careerFaceIn 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.careerPortraits span::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 280px;
+  border-left: 1px dashed rgba(12, 35, 68, 0.13);
+}
+
+.careerPortraits img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.careerFace1 {
+  top: clamp(96px, 12vw, 150px);
+  left: 0;
+  opacity: 0.72;
+}
+
+.careerFace2 {
+  top: clamp(52px, 6vw, 78px);
+  left: 10%;
+  animation-delay: 60ms;
+}
+
+.careerFace3 {
+  top: clamp(112px, 13vw, 162px);
+  left: 20%;
+  width: clamp(82px, 8vw, 132px) !important;
+  animation-delay: 110ms;
+}
+
+.careerFace4 {
+  top: clamp(58px, 7vw, 88px);
+  left: 32%;
+  animation-delay: 160ms;
+}
+
+.careerFace5 {
+  top: clamp(92px, 10vw, 132px);
+  left: 43%;
+  filter: grayscale(1);
+  animation-delay: 210ms;
+}
+
+.careerFace6 {
+  top: clamp(52px, 6vw, 78px);
+  right: 32%;
+  animation-delay: 260ms;
+}
+
+.careerFace7 {
+  top: clamp(112px, 13vw, 162px);
+  right: 21%;
+  animation-delay: 310ms;
+}
+
+.careerFace8 {
+  top: clamp(52px, 6vw, 78px);
+  right: 10%;
+  animation-delay: 360ms;
+}
+
+.careerFace9 {
+  top: clamp(112px, 13vw, 164px);
+  right: 0;
+  animation-delay: 410ms;
+}
+
+.careerFace10 {
+  top: clamp(196px, 20vw, 254px);
+  right: 8%;
+  animation-delay: 460ms;
+}
+
+.careerHeroInner {
+  position: relative;
+  z-index: 2;
+  width: min(760px, calc(100% - clamp(24px, 5vw, 80px)));
+  margin: 0 auto;
+  padding: clamp(270px, 33vw, 340px) 0 clamp(62px, 8vw, 96px);
+  text-align: center;
+}
+
+.careerHeroInner > span {
+  display: inline-flex;
+  align-items: center;
+  color: #c99b3b;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: careerHeroFadeUp 680ms 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.careerHeroInner h1 {
+  margin: 22px 0 0;
+  color: #0c2344;
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 4.5vw, 58px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: 0;
+  animation: careerHeroFadeUp 720ms 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.careerHeroInner em {
+  color: #87909f;
+  font-style: normal;
+  font-weight: inherit;
+}
+
+.careerHeroInner p {
+  max-width: 520px;
+  margin: 22px auto 0;
+  color: #475467;
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 500;
+  line-height: 1.65;
+  animation: careerHeroFadeUp 740ms 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.careerHeroInner a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-top: 28px;
+  border-radius: 999px;
+  padding: 0 22px;
+  background: #0c2344;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 850;
+  text-decoration: none;
+  box-shadow: 0 16px 34px rgba(12, 35, 68, 0.18);
+  transition:
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+  animation: careerHeroFadeUp 760ms 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.careerHeroInner a::after {
+  content: "->";
+  margin-left: 8px;
+}
+
+.careerHeroInner a:hover {
+  background: #143967;
+  box-shadow: 0 20px 42px rgba(12, 35, 68, 0.22);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 760px) {
+  .courseHero {
+    min-height: calc(100vh - 126px);
+  }
+
+  .courseHeroInner {
+    padding-top: 34px;
+  }
+
+  .courseHeroInner h1 {
+    font-size: clamp(32px, 9vw, 46px);
+  }
+
+  .courseKids {
+    width: min(620px, 112vw);
+    height: 38vh;
+  }
+
+  .courseIcon1 {
+    top: 47%;
+    left: 4%;
+  }
+
+  .courseIcon2 {
+    top: 49%;
+    right: 4%;
+  }
+
+  .courseIcon3,
+  .courseIcon4 {
+    display: none !important;
+  }
+
+  .careerHero {
+    min-height: 620px;
+    place-items: end center;
+  }
+
+  .careerPortraits {
+    width: min(100% - 28px, 720px);
+  }
+
+  .careerPortraits span {
+    width: 68px;
+    height: 84px;
+    border-radius: 8px;
+  }
+
+  .careerFace1,
+  .careerFace4,
+  .careerFace7,
+  .careerFace10 {
+    display: none !important;
+  }
+
+  .careerFace2 {
+    top: 44px;
+    left: 3%;
+  }
+
+  .careerFace3 {
+    top: 120px;
+    left: 20%;
+  }
+
+  .careerFace5 {
+    top: 58px;
+    left: 42%;
+  }
+
+  .careerFace6 {
+    top: 138px;
+    right: 24%;
+  }
+
+  .careerFace8 {
+    top: 56px;
+    right: 4%;
+  }
+
+  .careerFace9 {
+    top: 154px;
+    right: 2%;
+  }
+
+  .careerHeroInner {
+    width: min(100% - 28px, 720px);
+    padding: 270px 0 54px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .inner {
+    width: min(100% - 28px, 720px);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionHead p {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .courseBadge,
+  .courseHeroInner h1,
+  .courseHeroInner p,
+  .courseActions,
+  .courseKids,
+  .courseIcons span,
+  .careerPortraits span,
+  .careerHeroInner > span,
+  .careerHeroInner h1,
+  .careerHeroInner p,
+  .careerHeroInner a {
+    animation: none !important;
+  }
+}
