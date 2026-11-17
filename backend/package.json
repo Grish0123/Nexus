@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node src/server.js",
     "start": "node src/server.js",
-    "check": "node --check src/server.js && node --check src/router.js && node --check src/services/cmsStore.js && node --check src/services/authService.js"
+    "check": "node --check src/server.js && node --check src/router.js && node --check src/services/cmsStore.js && node --check src/services/authService.js && node --check src/services/apiProxy.js && node --check src/services/cmsValidation.js && node --check src/services/uploadService.js",
+    "test": "node --test test/**/*.test.js"
   }
 }

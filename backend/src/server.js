@@ -1,9 +1,12 @@
 const http = require("http");
 const { spawn } = require("child_process");
-const { config } = require("./config");
+const { config, validateConfig } = require("./config");
 const { createAuthService } = require("./services/authService");
 const { createCmsStore } = require("./services/cmsStore");
 const { createRouter } = require("./router");
+const { createAuditLogger } = require("./services/auditLogger");
+const { createRateLimiter } = require("./services/rateLimiter");
+const { createUploadService } = require("./services/uploadService");
 
 function openInBrowser(url) {
   if (!config.openBrowser) return;
@@ -14,9 +17,10 @@ function openInBrowser(url) {
   child.unref();
 }
 
+validateConfig();
 const auth = createAuthService(config);
 const cmsStore = createCmsStore(config.cmsFile);
-const router = createRouter({ auth, cmsStore, config });
+const router = createRouter({ auth, cmsStore, config, auditLogger: createAuditLogger(), loginLimiter: createRateLimiter({ windowMs: config.loginWindowMs, maxAttempts: config.loginMaxAttempts }), uploadService: createUploadService({ uploadDir: config.uploadDir, maxUploadBytes: config.maxUploadBytes }) });
 const server = http.createServer(router);
 
 server.on("error", (error) => {

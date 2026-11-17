@@ -1,18 +1,27 @@
 const crypto = require("crypto");
 
-function readBody(req, limit = 5_000_000) {
+function readBody(req, limit = 1_000_000) {
   return new Promise((resolve, reject) => {
-    let body = "";
+    const chunks = [];
+    let size = 0;
     req.on("data", (chunk) => {
-      body += chunk;
-      if (body.length > limit) {
-        reject(new Error("Request body is too large"));
+      size += chunk.length;
+      if (size > limit) {
+        const error = new Error("Request body is too large");
+        error.statusCode = 413;
+        reject(error);
         req.destroy();
+        return;
       }
+      chunks.push(chunk);
     });
-    req.on("end", () => resolve(body));
+    req.on("end", () => resolve(Buffer.concat(chunks)));
     req.on("error", reject);
   });
+}
+
+function parseJsonBody(body) {
+  return JSON.parse(Buffer.from(body).toString("utf8") || "{}");
 }
 
 function parseCookies(header = "") {
@@ -30,14 +39,26 @@ function parseCookies(header = "") {
   );
 }
 
-function sendJson(res, status, data, headers = {}) {
-  res.writeHead(status, {
-    "Access-Control-Allow-Credentials": "true",
-    "Access-Control-Allow-Origin": headers.origin || "*",
+function securityHeaders(origin, allowedOrigins) {
+  const headers = {
     "Cache-Control": "no-cache",
     "Content-Type": "application/json; charset=utf-8",
-    ...headers
-  });
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY"
+  };
+  if (origin && allowedOrigins.includes(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
+    headers["Access-Control-Allow-Credentials"] = "true";
+    headers.Vary = "Origin";
+  }
+  return headers;
+}
+
+function sendJson(res, status, data, { origin, allowedOrigins = [], headers = {} } = {}) {
+  res.writeHead(status, { ...securityHeaders(origin, allowedOrigins), ...headers });
   res.end(JSON.stringify(data, null, 2));
 }
 
@@ -50,7 +71,9 @@ function timingSafeEqual(left = "", right = "") {
 
 module.exports = {
   parseCookies,
+  parseJsonBody,
   readBody,
   sendJson,
+  securityHeaders,
   timingSafeEqual
 };
